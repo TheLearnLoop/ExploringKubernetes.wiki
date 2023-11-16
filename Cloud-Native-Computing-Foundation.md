@@ -4,6 +4,13 @@ CNCF is part of Linux Foundation and provides support, oversight and direction f
 
 CNCF projects have a maturity level of sandbox, incubating, or graduated.
 
+Sandbox: Experimental projects not yet widely tested in Production. Eg: k3s 
+Incubating: Projects used successfully in Production by a small number of users with a healthy pool of contributors. Eg : Longhorn
+Graduated: Projects considered stable, widely adopted, and production-ready, attracting thousands of contributors. Eg: Kubernetes,Helm
+Archived: Projects that have reached the End of Life and have become inactive. Eg: rkt
+
+NOTE: Graduated and incubating projects are considered stable and are used successfully in production environments.
+
 Cloud Native Landscape is a categorical overview of projects and product offerings in the cloud native space. 
 
 "This landscape is intended as a map through the previously uncharted terrain of cloud native technologies. There are many routes to deploying a cloud native application, with CNCF Projects representing a particularly well-traveled path"
