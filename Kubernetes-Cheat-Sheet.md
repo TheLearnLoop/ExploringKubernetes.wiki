@@ -17,11 +17,11 @@ kubectl get deployment my-dep                 # List a particular deployment
 kubectl get pods                              # List all pods in the namespace
 kubectl get pod my-pod -o yaml                # Get a pod's YAML
 
-# Describe commands with verbose output
+// Describe commands with verbose output
 kubectl describe nodes my-node
 kubectl describe pods my-pod
 
-# List all warning events
+// List all warning events
 kubectl events --types=Warning
 
 kubectl cp /tmp/foo_dir my-pod:/tmp/bar_dir            # Copy /tmp/foo_dir local directory to /tmp/bar_dir in a remote pod in the current namespace
