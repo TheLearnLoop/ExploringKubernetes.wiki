@@ -30,7 +30,8 @@ The files available to the container process are packaged as a container image.
 
 Kubernetes:
 
-Kubernetes schedules Containers across Nodes in a Cluster, to run containerized applications.
+Kubernetes **schedules Containers across Nodes in a Cluster**, to run containerized applications.
+
 Kubernetes also known as K8s is an open-source container orchestrator that automates the lifecycle of containerized applications on modern infrastructures.
 
 
