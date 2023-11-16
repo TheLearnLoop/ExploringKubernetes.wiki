@@ -1,6 +1,6 @@
 Getting Started with Kubernetes:
 
-[What do you mean by Cloud Native?](https://github.com/TheLearnLoop/ExploringKubernetes/wiki/Cloud-Native)
+[What is Cloud Native?](https://github.com/TheLearnLoop/ExploringKubernetes/wiki/Cloud-Native)
 
 [Cloud Naive Computing Foundation - CNCF](https://github.com/TheLearnLoop/ExploringKubernetes/wiki/Cloud-Native-Computing-Foundation)
 
