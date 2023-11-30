@@ -1,4 +1,4 @@
-Troubleshooting:
+# # Troubleshooting:
 
 //To get detailed information about Pod:
 kubectl describe pod podname
@@ -9,6 +9,9 @@ kubectl describe node node_name
 //To get information about different components like deployments or replicasets:
 kubectl describe deployment deployment_name
 kubectl describe replicaset replicaset_name
+
+
+***
 
 //Get logs of a pod in default namespace:
 kubectl logs podname
@@ -48,6 +51,9 @@ kubectl logs podname -n namespace –since=1h
 
 //Get logs after a particular time:
 kubectl logs sample-domain1-admin-server -n sample-domain1-ns --since-time=2023-11-30T16:05:26.084682512Z
+
+
+***
 
 //Get all events your cluster is generating at this time:
 kubectl get events                                
