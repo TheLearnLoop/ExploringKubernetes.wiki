@@ -12,4 +12,4 @@ Getting Started with Kubernetes:
 
 [Kubernetes Cheat Sheet](https://github.com/TheLearnLoop/ExploringKubernetes/wiki/Kubernetes-Cheat-Sheet)
 
-[Troubleshooting] (https://github.com/TheLearnLoop/ExploringKubernetes/wiki/Troubleshooting)
+[Troubleshooting](https://github.com/TheLearnLoop/ExploringKubernetes/wiki/Troubleshooting)
