@@ -1,6 +1,7 @@
 # # Troubleshooting:
 
 //To get detailed information about Pod:
+
 kubectl describe pod podname
 
 //To get information about a particular node and see the events related to that node:
