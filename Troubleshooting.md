@@ -4,12 +4,17 @@
 
 kubectl describe pod podname
 
+
 //To get information about a particular node and see the events related to that node:
+
 kubectl describe node node_name
 
+
 //To get information about different components like deployments or replicasets:
+
 kubectl describe deployment deployment_name
 kubectl describe replicaset replicaset_name
+
 
 
 ***
