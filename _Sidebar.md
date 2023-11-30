@@ -11,3 +11,5 @@ Getting Started with Kubernetes:
 [Setting up a Kubernetes Environment](https://github.com/TheLearnLoop/ExploringKubernetes/wiki/Setting-up-a-Kubernetes-Environment)
 
 [Kubernetes Cheat Sheet](https://github.com/TheLearnLoop/ExploringKubernetes/wiki/Kubernetes-Cheat-Sheet)
+
+[Troubleshooting] (https://github.com/TheLearnLoop/ExploringKubernetes/wiki/Troubleshooting)
