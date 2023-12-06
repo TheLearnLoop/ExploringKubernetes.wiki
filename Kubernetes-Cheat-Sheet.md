@@ -189,4 +189,13 @@ kubectl top node
 
 13)
 
+// Set a custom namespace as current namespace:
+
+k config set-context --current --namespace=sample-domain1-ns
+
+14)
+
+// View labels and selectors
+
+k get pods --show-labels
 
