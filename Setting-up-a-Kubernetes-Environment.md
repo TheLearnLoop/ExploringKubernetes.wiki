@@ -29,6 +29,4 @@ https://blogbypuneeth.medium.com/3-setup-operator-node-ocne1-7-74aff80e2fea
 
 ### Kubernetes Playground
 
-https://labs.play-with-k8s.com
-
-https://youtu.be/G2sdjZtuQjg?feature=shared
+https://blogbypuneeth.medium.com/setup-a-kubernetes-cluster-in-k8s-playground-940324b68729
