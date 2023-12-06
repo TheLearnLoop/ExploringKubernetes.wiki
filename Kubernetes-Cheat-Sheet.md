@@ -97,26 +97,26 @@ kubectl logs --previous <pod_name>
 // Get all images for a k8s release:
 
 [opc@control ~]$ kubeadm config images list --kubernetes-version stable-1.26
-registry.k8s.io/kube-apiserver:v1.26.11
-registry.k8s.io/kube-controller-manager:v1.26.11
-registry.k8s.io/kube-scheduler:v1.26.11
-registry.k8s.io/kube-proxy:v1.26.11
-registry.k8s.io/pause:3.9
-registry.k8s.io/etcd:3.5.6-0
-registry.k8s.io/coredns/coredns:v1.9.3
+`registry.k8s.io/kube-apiserver:v1.26.11`
+`registry.k8s.io/kube-controller-manager:v1.26.11`
+`registry.k8s.io/kube-scheduler:v1.26.11`
+`registry.k8s.io/kube-proxy:v1.26.11`
+`registry.k8s.io/pause:3.9`
+`registry.k8s.io/etcd:3.5.6-0`
+`registry.k8s.io/coredns/coredns:v1.9.3`
 
 // With no proxy you get list of local images:
 
 [opc@control ~]$ kubeadm config images list --kubernetes-version stable-1.26
-W1206 12:40:37.312440 1131706 version.go:104] could not fetch a Kubernetes version from the internet: unable to get URL "https://dl.k8s.io/release/stable-1.26.txt": Get "https://dl.k8s.io/release/stable-1.26.txt": dial tcp xxxx: i/o timeout (Client.Timeout exceeded while awaiting headers)
-W1206 12:40:37.313048 1131706 version.go:105] falling back to the local client version: v1.26.6
-registry.k8s.io/kube-apiserver:v1.26.6
-registry.k8s.io/kube-controller-manager:v1.26.6
-registry.k8s.io/kube-scheduler:v1.26.6
-registry.k8s.io/kube-proxy:v1.26.6
-registry.k8s.io/pause:3.9
-registry.k8s.io/etcd:3.5.6-0
-registry.k8s.io/coredns/coredns:v1.9.3
+`W1206 12:40:37.312440 1131706 version.go:104] could not fetch a Kubernetes version from the internet: unable to get URL "https://dl.k8s.io/release/stable-1.26.txt": Get "https://dl.k8s.io/release/stable-1.26.txt": dial tcp xxxx: i/o timeout (Client.Timeout exceeded while awaiting headers)`
+`W1206 12:40:37.313048 1131706 version.go:105] falling back to the local client version: v1.26.6`
+`registry.k8s.io/kube-apiserver:v1.26.6`
+`registry.k8s.io/kube-controller-manager:v1.26.6`
+`registry.k8s.io/kube-scheduler:v1.26.6`
+`registry.k8s.io/kube-proxy:v1.26.6`
+`registry.k8s.io/pause:3.9`
+`registry.k8s.io/etcd:3.5.6-0`
+`registry.k8s.io/coredns/coredns:v1.9.3`
 
 9)
 
