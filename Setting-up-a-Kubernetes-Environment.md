@@ -11,6 +11,12 @@ https://blogbypuneeth.medium.com/getting-started-with-kubernetes-using-rancher-d
 
 ***
 
+Setup OCNE environment using Vagrant:
+
+https://blogs.oracle.com/blogbypuneeth/post/steps-to-create-an-oracle-linux-container-native-environment-olcne-using-vagrant. (older version)
+
+***
+
 ### Using Oracle K8s Platform: Oracle Cloud Native Environment - OCNE
 
 OCNE:
