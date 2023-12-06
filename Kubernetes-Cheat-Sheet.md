@@ -177,4 +177,16 @@ kubectl top node
 
 12)
 
-// 
+// Get the container runtime used in all nodes of cluster:
+
+[opc@control ~]$ kubectl describe node | grep -i runtime
+
+`  Container Runtime Version:  cri-o://1.26.3`
+
+  `Container Runtime Version:   cri-o://1.26.3`
+
+  `Container Runtime Version:   cri-o://1.26.3`
+
+13)
+
+
