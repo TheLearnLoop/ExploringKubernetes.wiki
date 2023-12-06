@@ -35,4 +35,4 @@ Kubernetes **schedules Containers across Nodes in a Cluster**, to run containeri
 Kubernetes also known as K8s is an open-source container orchestrator that automates the lifecycle of containerized applications on modern infrastructures.
 
 
-
+[Cloud Native](https://github.com/TheLearnLoop/ExploringKubernetes/wiki/Cloud-Native)
