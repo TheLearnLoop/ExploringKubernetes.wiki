@@ -23,10 +23,24 @@ kubectl exec -it sample-domain1-managed-server1 -n sample-domain1-ns -- /bin/bas
 output: Defaulted container "weblogic-server" out of: weblogic-server, operator-aux-container1 (init)
 
 
-3)
+4)
 
 To get all java process inside a container without using ps command :
 
 for prc in /proc/*/cmdline; { 
     (printf "$prc "; cat -A "$prc") | sed 's/\^@/ /g;s|/proc/||;s|/cmdline||' | grep java ; echo -n; 
 }
+
+OR just use 
+
+jps
+
+5) 
+
+How to get a JFR on WebLogic kubernetes operator process:
+
+https://blogbypuneeth.medium.com/collect-java-flight-recording-jfr-in-weblogic-kubernetes-operator-p-2719fef18a6a
+
+6) 
+
+
