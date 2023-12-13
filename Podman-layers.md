@@ -68,11 +68,22 @@ Size:     118.8MB
 Image Layers
 └── ID: 3be71a68fe42 Size: 118.8MB Top Layer of: [container-registry.oracle.com/os/oraclelinux:8-slim localhost/hello_from_puneeth:latest]
 
+// whatrequires
+
+[opc@control storage]$ podman image tree localhost/hello_from_puneeth --whatrequires
+Image ID: 7c6a7ff5dccf
+Tags:     [localhost/hello_from_puneeth:latest]
+Size:     118.8MB
+Image Layers
+└── ID: 3be71a68fe42 Size: 118.8MB Top Layer of: [container-registry.oracle.com/os/oraclelinux:8-slim localhost/hello_from_puneeth:latest]
+
+
 8)
 Inspect the number of layers:
 
 [opc@control docker_image]$ podman inspect localhost/hello_from_puneeth --format "{{len .RootFS.Layers}}"
 1
+
 
 9)
 Inspect the image:
@@ -163,6 +174,110 @@ Inspect the image:
 
 
 10)
+Since podman is running as a user with no root privileges the local store used to store images is "~/.local/share/containers"
+
+[opc@control containers]$ pwd
+/home/opc/.local/share/containers
+[opc@control containers]$ 
+[opc@control containers]$ 
+[opc@control containers]$ ll
+total 8
+drwx------.  2 opc opc 4096 Nov 21 06:31 cache
+drwx------. 10 opc opc 4096 Dec 13 03:54 storage
+[opc@control containers]$ 
+[opc@control containers]$ 
+[opc@control containers]$ cd storage/
+[opc@control storage]$ ll
+total 36
+drwx------. 2 opc opc 4096 Dec 13 03:54 libpod
+drwx------. 2 opc opc 4096 Dec 13 03:54 mounts
+drwx------. 4 opc opc 4096 Dec 13 04:37 overlay
+drwx------. 2 opc opc 4096 Dec 13 04:37 overlay-containers
+drwx------. 5 opc opc 4096 Dec 13 04:37 overlay-images
+drwx------. 2 opc opc 4096 Dec 13 04:37 overlay-layers
+drwx------. 2 opc opc 4096 Dec 13 03:54 secrets
+-rw-r--r--. 1 opc opc   64 Dec 13 04:43 storage.lock
+drwx------. 2 opc opc 4096 Dec 13 03:54 tmp
+-rw-r--r--. 1 opc opc    0 Dec 13 03:54 userns.lock
+[opc@control storage]$ 
+
+
+11)
+Check history of image:
+
+[opc@control storage]$ podman history localhost/hello_from_puneeth
+ID            CREATED      CREATED BY                                     SIZE        COMMENT
+2aa671c61dbd  2 hours ago  /bin/sh -c #(nop) CMD ["echo", "Hello World"]  0 B         
+<missing>     2 hours ago  /bin/sh -c #(nop) MAINTAINER Puneeth           0 B         FROM container-registry.oracle.com/os/oraclelinux:8-slim
+<missing>     5 days ago   /bin/sh -c #(nop) CMD ["/bin/bash"]            0 B         
+<missing>     5 days ago   /bin/sh -c #(nop) ADD file:de12a7364634755...  119 MB      
+
+
+12)
+
+We have confirmed that there are no running or stopped containers. Now lets start a container using the image created earlier:
+
+[opc@control storage]$ podman ps -a
+CONTAINER ID  IMAGE       COMMAND     CREATED     STATUS      PORTS       NAMES
+
+
+[opc@control storage]$ podman run -d --name hello localhost/hello_from_puneeth
+9c6d20aba03f2d3a54c2861883930017704c0d1d38e04edd3cbb8058d0df5fe8
+[opc@control storage]$ 
+[opc@control storage]$ podman ps -a
+CONTAINER ID  IMAGE                                COMMAND           CREATED        STATUS                    PORTS       NAMES
+9c6d20aba03f  localhost/hello_from_puneeth:latest  echo Hello World  4 seconds ago  Exited (0) 4 seconds ago              hello
+
+
+13)
+
+Check the logs:
+
+[opc@control storage]$ podman logs 9c6d20aba03f
+
+Hello World
+
+14) 
+
+We see that the container existed after printing the 'Hello World' message.
+
+Let's keep the container running:
+
+[opc@control storage]$  podman run -d --name hello1 localhost/hello_from_puneeth tail -f /dev/null
+c9e6fbd54d94a9948452e59469e8d616d3d96a530166b41ea443b22a1af66fd3
+
+
+[opc@control storage]$ podman ps -a
+CONTAINER ID  IMAGE                                COMMAND            CREATED             STATUS                         PORTS       NAMES
+9c6d20aba03f  localhost/hello_from_puneeth:latest  echo Hello World   About a minute ago  Exited (0) About a minute ago              hello
+c9e6fbd54d94  localhost/hello_from_puneeth:latest  tail -f /dev/null  4 seconds ago       Up 3 seconds ago                           hello1
+
+
+[opc@control storage]$ podman ps 
+CONTAINER ID  IMAGE                                COMMAND            CREATED        STATUS            PORTS       NAMES
+c9e6fbd54d94  localhost/hello_from_puneeth:latest  tail -f /dev/null  9 seconds ago  Up 9 seconds ago              hello1
+
+
+14)
+
+Now let's open a bash shell inside the container:
+
+[opc@control storage]$ podman exec -it c9e6fbd54d94 /bin/bash
+bash-4.4# pwd
+/
+bash-4.4# ls
+bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  tmp  usr  var
+bash-4.4# exit
+exit
+[opc@control storage]$ pwd
+/home/opc/.local/share/containers/storage
+[opc@control storage]$ 
+
+
+
+15)
+
+
 
 
 
