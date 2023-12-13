@@ -277,6 +277,20 @@ exit
 
 15)
 
+Check the resource utilization of POD:
+
+[opc@control ~]$ podman ps
+CONTAINER ID  IMAGE                                COMMAND            CREATED         STATUS             PORTS       NAMES
+c9e6fbd54d94  localhost/hello_from_puneeth:latest  tail -f /dev/null  26 minutes ago  Up 26 minutes ago              hello1
+[opc@control ~]$ 
+[opc@control ~]$ podman top c9e6fbd54d94
+USER        PID         PPID        %CPU        ELAPSED          TTY         TIME        COMMAND
+root        1           0           0.000       26m23.88646513s  ?           0s          /usr/bin/coreutils --coreutils-prog-shebang=tail /usr/bin/tail -f /dev/null 
+[opc@control ~]$ 
+
+
+16)
+
 
 
 
