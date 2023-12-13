@@ -72,6 +72,44 @@ spec:
 
 
 
+<Commands to try>
 
+1)
+podman top <running_container_ID> is equal to running 'ps -ef' inside a container
+
+
+2)
+podman build --pull=never .
+podman build --pull=always .
+podman build --pull=missing .
+
+3)
+Create a pod
+podman pod create --name=test_pod
+podman run -dt --pod test_pod quay.io/libpod/alpine_nginx
+
+podman ps --pod
+podman pod list
+
+4)
+Reset everything
+
+Example:
+[opc@control ~]$ podman system reset 
+WARNING! This will remove:
+        - all containers
+        - all pods
+        - all images
+        - all networks
+        - all build cache
+Are you sure you want to continue? [y/N] y
+
+5)
+Generate kubernetes yaml file
+
+podman run -dt -p 8000:80 --name demo quay.io/libpod/alpine_nginx:latest
+podman generate kube demo
+
+6)
 
 
