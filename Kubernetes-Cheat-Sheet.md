@@ -199,3 +199,10 @@ k config set-context --current --namespace=sample-domain1-ns
 
 k get pods --show-labels
 
+15)
+
+// Get a list of all pod phases in your cluster 
+
+kubectl get pod -A --no-headers |awk '{arr[$4]++}END{for (a in arr) print a, arr[a]}'
+
+16)
