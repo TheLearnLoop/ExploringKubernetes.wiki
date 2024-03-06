@@ -94,3 +94,40 @@ kubectl get po -n sample-domain1-ns
 kubectl port-forward pods/sample-domain1-admin-server -n sample-domain1-ns  30305:7001
 
 kubectl get IngressRoute -A
+
+
+========
+
+Troubleshooting Introspect :
+
+kubectl get po -A
+
+kubectl logs sample-domain1-introspector-l8c7v -n sample-domain1-ns
+
+kubectl describe po sample-domain1-introspector-l8c7v -n sample-domain1-ns
+
+kubectl describe domain sample-domain1 -n sample-domain1-ns
+
+kubectl get events -n sample-domain1-ns --sort-by='.lastTimestamp'
+
+kubectl get jobs -A
+
+kubectl describe job INTROSPECTJOBNAME -n MYDOMAINNAMESPACE 
+
+kubectl logs weblogic-operator-7d5d977d-jcxgs -n sample-weblogic-operator-ns  // Operator logs
+
+Search your Administration Server Pod’s kubectl log for the keyword situational, for example, kubectl logs MYADMINPOD | grep -i situational
+
+kubectl exec -it domain1-admin-server /bin/bash
+$ wlst.sh
+> connect(MYADMINUSERNAME, MYADMINPASSWORD, 't3://domain1-admin-server:7001')
+> domainConfig()
+> get('/Servers/admin-server/MaxMessageSize')
+> serverConfig()
+> get('/Servers/admin-server/MaxMessageSize')
+> exit()
+
+
+
+
+
