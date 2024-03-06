@@ -62,3 +62,4 @@ helm uninstall traefik-operator -n traefik
 
 kubectl delete namespace traefik
 
+kubectl delete ns sample-domain1-ns
