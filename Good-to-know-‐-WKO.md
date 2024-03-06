@@ -82,3 +82,5 @@ https://oracle.github.io/weblogic-kubernetes-operator/samples/domains/model-in-i
 https://oracle.github.io/weblogic-kubernetes-operator/managing-domains/choosing-a-model/
 
 
+--follow
+
