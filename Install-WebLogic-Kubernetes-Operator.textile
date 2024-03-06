@@ -97,3 +97,19 @@ kubectl get IngressRoute -A
 
 
 ========
+
+kubectl logs sample-domain1-introspector-l8c7v -n sample-domain1-ns
+
+kubectl describe po sample-domain1-introspector-l8c7v -n sample-domain1-ns
+
+
+kubectl get events -n sample-domain1-ns --sort-by='.lastTimestamp'
+
+kubectl get jobs -A
+
+kubectl describe job sample-domain1-introspector-xr6mx -n sample-domain1-ns
+
+kubectl -n sample-domain1-ns get pods -l weblogic.domainUID=sample-domain1
+
+
+
