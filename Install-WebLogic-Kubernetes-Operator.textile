@@ -166,7 +166,11 @@ kubectl delete customresourcedefinition clusters.weblogic.oracle
 
 https://oracle.github.io/weblogic-kubernetes-operator/managing-operators/troubleshooting/#ensure-the-operator-crds-are-installed
 
+=====
 
+Operator Source code:
+
+git clone https://github.com/oracle/weblogic-kubernetes-operator.git
 
 
 
