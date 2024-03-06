@@ -2,17 +2,22 @@ WebLogic Server deployment on a Kubernetes cluster using WKO involves the follow
 
 1. Download, Install and Configure WebLogic Kubernetes Operator
 
-- Create a namespace - "sample-weblogic-operator-ns"
+
+kubectl get ns
+
+kubectl get serviceaccounts -A
 
 kubectl create namespace sample-weblogic-operator-ns
 
-- Create a Service Account - "sample-weblogic-operator-sa"
-
 kubectl create serviceaccount -n sample-weblogic-operator-ns sample-weblogic-operator-sa
 
-- Add a repo and install Operator using Helm - "sample-weblogic-operator"
+kubectl get ns
+
+kubectl get serviceaccounts -A
 
 helm install sample-weblogic-operator kubernetes/charts/weblogic-operator --set image=ghcr.io/thelearnloop/exploringkubernetes/weblogic-kubernetes-operator:4.1.6 --namespace sample-weblogic-operator-ns --set serviceAccount=sample-weblogic-operator-sa  --wait
+
+
 
 
 
