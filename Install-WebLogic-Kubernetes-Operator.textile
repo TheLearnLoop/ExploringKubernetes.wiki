@@ -15,6 +15,8 @@ kubectl get ns
 
 kubectl get serviceaccounts -A
 
+helm repo add weblogic-operator https://oracle.github.io/weblogic-kubernetes-operator/charts --force-update  
+
 helm install sample-weblogic-operator kubernetes/charts/weblogic-operator --set image=ghcr.io/thelearnloop/exploringkubernetes/weblogic-kubernetes-operator:4.1.6 --namespace sample-weblogic-operator-ns --set serviceAccount=sample-weblogic-operator-sa  --wait
 
 kubectl get pods -n sample-weblogic-operator-ns
@@ -98,7 +100,7 @@ kubectl get IngressRoute -A
 
 ========
 
-kubectl logs sample-domain1-introspector-l8c7v -n sample-domain1-ns
+kubectl logs sample-domain1-introspector-l8c7v -n sample-domain1-ns --follow
 
 kubectl describe po sample-domain1-introspector-l8c7v -n sample-domain1-ns
 
