@@ -43,13 +43,22 @@ kubectl delete namespace traefik
 
 
 kubectl delete ingressroute traefik-ingress-sample-domain1-admin-server -n sample-domain1-ns
+
 kubectl delete ingressroute traefik-ingress-sample-domain1-cluster-cluster-1 -n sample-domain1-ns
+
 kubectl delete ingressroute traefik-ingress-sample-domain2-cluster-cluster-1 -n sample-domain1-ns
+
 kubectl delete domain sample-domain1 -n sample-domain1-ns
+
 kubectl delete cluster sample-domain1-cluster-1 -n sample-domain1-ns
+
 kubectl -n sample-domain1-ns delete secret sample-domain1-weblogic-credentials
+
 helm uninstall sample-weblogic-operator -n sample-weblogic-operator-ns
+
 kubectl delete namespace sample-weblogic-operator-ns
+
 helm uninstall traefik-operator -n traefik
+
 kubectl delete namespace traefik
 
